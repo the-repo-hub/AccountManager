@@ -13,7 +13,11 @@ find_package(Qt6 COMPONENTS
         Widgets
         REQUIRED)
 
-add_executable(AccountManager main.cpp)
+add_executable(AccountManager src/main.cpp
+        src/instagram.h
+        src/instagram.cpp
+        src/base.cpp
+        src/base.h)
 target_link_libraries(AccountManager
         Qt::Core
         Qt::Gui
