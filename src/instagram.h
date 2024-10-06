@@ -15,15 +15,16 @@ public:
     explicit InstagramUserTable(int r, int c);
 };
 
-class InstagramSubscribersWindow : public QWindow{
+class InstagramSubscribersWindow : public QWidget{
 public:
     explicit InstagramSubscribersWindow();
 };
 
-
 class InstagramUsersTabLayout : public QVBoxLayout {
 public:
     InstagramUsersTabLayout();
+public slots:
+    static void subscribers_button_action();
 };
 
 class InstagramTabsWidget : public TabWidgetBase {
