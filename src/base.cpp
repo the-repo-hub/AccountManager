@@ -54,23 +54,3 @@ TabsWidgetAll::TabsWidgetAll() : TabWidgetBase() {
     addTab(proxiesTab, "Proxies");
     addTab(tasksTab, "Tasks");
 }
-
-ServicesLayout::ServicesLayout(QMainWindow *m) : mainWindow(m), QVBoxLayout() {
-    auto *nameLabel = new QLabel("Services");
-    nameLabel->setAlignment(Qt::AlignCenter);
-    auto *middleLayout = new QVBoxLayout;
-    auto *instagramButton = new QPushButton("Instagram");
-    instagramButton->setMinimumHeight(50);
-//    connect(instagramButton, &QPushButton::clicked, this, &ServicesLayout::instagram_button_action);
-    middleLayout->addWidget(instagramButton);
-    auto *telegramButton = new QPushButton("Telegram");
-    telegramButton->setMinimumHeight(50);
-    middleLayout->addWidget(telegramButton);
-    auto *manageButton = new QPushButton("All services");
-    manageButton->setMinimumHeight(50);
-    addWidget(nameLabel, 1);
-    addLayout(middleLayout);
-    addWidget(new QLabel);
-    addWidget(manageButton);
-    addWidget(new QLabel, 10);
-}

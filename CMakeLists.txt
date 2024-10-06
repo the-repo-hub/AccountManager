@@ -17,7 +17,9 @@ add_executable(AccountManager src/main.cpp
         src/instagram.h
         src/instagram.cpp
         src/base.cpp
-        src/base.h)
+        src/base.h
+        src/telegram.cpp
+        src/telegram.h)
 target_link_libraries(AccountManager
         Qt::Core
         Qt::Gui

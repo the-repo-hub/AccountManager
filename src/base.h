@@ -4,7 +4,6 @@
 
 #ifndef ACCOUNTMANAGER_BASE_H
 #define ACCOUNTMANAGER_BASE_H
-#endif //ACCOUNTMANAGER_BASE_H
 #include <QTabWidget>
 #include <QTableWidget>
 #include <QVBoxLayout>
@@ -20,7 +19,7 @@ public:
     explicit ProxiesTable(int r=0, int c=4);
 };
 
-class TabWidgetBase : public  QTabWidget {
+class TabWidgetBase : public QTabWidget {
 protected:
     QWidget *proxiesTab{new QWidget};
     QWidget *tasksTab{new QWidget};
@@ -36,12 +35,4 @@ class TabsWidgetAll : public TabWidgetBase {
 public:
     TabsWidgetAll();
 };
-
-
-class ServicesLayout : public QVBoxLayout {
-    QMainWindow* mainWindow{nullptr};
-public:
-    explicit ServicesLayout(QMainWindow* m);
-private slots:
-    void instagram_button_action();
-};
+#endif //ACCOUNTMANAGER_BASE_H
