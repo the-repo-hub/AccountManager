@@ -8,26 +8,27 @@
 #endif //ACCOUNTMANAGER_INSTAGRAM_H
 #include <QTableWidget>
 #include <QWindow>
+#include <QDialog>
+#include <QMainWindow>
 #include "base.h"
 
+
 class InstagramUserTable : public QTableWidget{
+    
 public:
     explicit InstagramUserTable(int r, int c);
 };
 
-class InstagramSubscribersWindow : public QWidget{
-public:
-    explicit InstagramSubscribersWindow();
-};
-
-class InstagramUsersTabLayout : public QVBoxLayout {
-public:
-    InstagramUsersTabLayout();
-public slots:
-    static void subscribers_button_action();
-};
-
 class InstagramTabsWidget : public TabWidgetBase {
 public:
-    InstagramTabsWidget();
+    QMainWindow* mainWindow{nullptr};
+    explicit InstagramTabsWidget(QMainWindow* m);
+};
+
+class InstagramSubscribersWindow : public QDialog{
+    InstagramTabsWidget *tabsWidget{nullptr};
+public:
+    explicit InstagramSubscribersWindow(InstagramTabsWidget *t);
+    void closeEvent(QCloseEvent *cls) override;
+    void showEvent(QShowEvent *cls) override;
 };

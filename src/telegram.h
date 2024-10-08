@@ -7,8 +7,9 @@
 #include "base.h"
 
 class TelegramTabsWidget : public TabWidgetBase {
+    QWidget *mainWindow{nullptr};
 public:
-    TelegramTabsWidget();
+    explicit TelegramTabsWidget(QWidget *m);
 };
 
 class TelegramUsersTabLayout : public QVBoxLayout {

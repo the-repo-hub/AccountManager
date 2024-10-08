@@ -1,13 +1,10 @@
-//
-// Created by debian on 10/4/24.
-//
-
-#include "telegram.h"
 #include <QHeaderView>
 #include <QLabel>
 #include <QPushButton>
+#include <QWidget>
+#include "telegram.h"
 
-TelegramTabsWidget::TelegramTabsWidget() {
+TelegramTabsWidget::TelegramTabsWidget(QWidget *m) : mainWindow(m), TabWidgetBase() {
     auto *telegramUsersLayout = new TelegramUsersTabLayout;
     auto *telegramWidget = new QWidget;
     telegramWidget->setLayout(telegramUsersLayout);
@@ -20,7 +17,6 @@ TelegramUsersTable::TelegramUsersTable(int r, int c) : QTableWidget(r, c) {
     setHorizontalHeaderLabels({"Full name", "Username", "Subscribers", "Segment", "Last access"});
     horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
 }
-
 
 TelegramUsersTabLayout::TelegramUsersTabLayout() : QVBoxLayout() {
     auto *telegramLabel = new QLabel("Users table");

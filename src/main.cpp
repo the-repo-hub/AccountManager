@@ -3,67 +3,73 @@
 #include <QPushButton>
 #include <QObject>
 #include <QWidget>
+#include <QMainWindow>
 #include "instagram.h"
 #include "telegram.h"
 
-class MainWindow : public QWidget {
+class MainWindow : public QMainWindow {
 public:
-    QHBoxLayout *mainLayout{nullptr};
-    TabWidgetBase* currentTabsWidget{nullptr};
+    QWidget *servicesWidget{nullptr};
+    TabWidgetBase *currentTabsWidget{nullptr};
+    QWidget *centralWidget{nullptr};
     MainWindow();
 };
 
-class ServicesLayout : public QVBoxLayout {
+class ServicesWidget : public QWidget {
     MainWindow* mainWindow{nullptr};
 public:
-    explicit ServicesLayout(MainWindow* m);
+    explicit ServicesWidget(MainWindow* m);
 public slots:
     void instagram_replace_widget();
     void telegram_replace_widget();
 };
 
-MainWindow::MainWindow() : QWidget() {
-    mainLayout = new QHBoxLayout;
-    currentTabsWidget = new InstagramTabsWidget;
+MainWindow::MainWindow() : QMainWindow() {
     setGeometry(100,100,800,400);
-    auto *servicesPanelLayout = new ServicesLayout(this);
-    mainLayout->addLayout(servicesPanelLayout);
+    auto mainLayout = new QHBoxLayout;
+    currentTabsWidget = new InstagramTabsWidget(this);
+    servicesWidget = new ServicesWidget(this);
+    mainLayout->addWidget(servicesWidget);
     mainLayout->addWidget(currentTabsWidget);
-    setLayout(mainLayout);
+    centralWidget = new QWidget;
+    centralWidget->setLayout(mainLayout);
+    setCentralWidget(centralWidget);
 }
 
-ServicesLayout::ServicesLayout(MainWindow* m) : mainWindow(m), QVBoxLayout() {
+ServicesWidget::ServicesWidget(MainWindow* m) : mainWindow(m), QWidget() {
     auto *nameLabel = new QLabel("Services");
     nameLabel->setAlignment(Qt::AlignCenter);
     auto *middleLayout = new QVBoxLayout;
     auto *instagramButton = new QPushButton("Instagram");
     instagramButton->setMinimumHeight(50);
     instagramButton->setMinimumWidth(150);
-    connect(instagramButton, &QPushButton::clicked, this, &ServicesLayout::instagram_replace_widget);
+    connect(instagramButton, &QPushButton::clicked, this, &ServicesWidget::instagram_replace_widget);
     middleLayout->addWidget(instagramButton);
     auto *telegramButton = new QPushButton("Telegram");
     telegramButton->setMinimumHeight(50);
-    connect(telegramButton, &QPushButton::clicked, this, &ServicesLayout::telegram_replace_widget);
+    connect(telegramButton, &QPushButton::clicked, this, &ServicesWidget::telegram_replace_widget);
     middleLayout->addWidget(telegramButton);
-    auto *manageButton = new QPushButton("All services");
-    manageButton->setMinimumHeight(50);
-    addWidget(nameLabel, 1);
-    addLayout(middleLayout);
-    addWidget(new QLabel);
-    addWidget(manageButton);
-    addWidget(new QLabel, 10);
+    auto *allServicesButton = new QPushButton("All services");
+    allServicesButton->setMinimumHeight(50);
+    auto *mainLayout = new QVBoxLayout;
+    mainLayout->addWidget(nameLabel,1);
+    mainLayout->addLayout(middleLayout);
+    mainLayout->addWidget(new QLabel);
+    mainLayout->addWidget(allServicesButton);
+    mainLayout->addWidget(new QLabel, 10);
+    setLayout(mainLayout);
 }
 
-void ServicesLayout::instagram_replace_widget() {
-    mainWindow->mainLayout->removeWidget(mainWindow->currentTabsWidget);
-    mainWindow->currentTabsWidget = new InstagramTabsWidget;
-    mainWindow->mainLayout->addWidget(mainWindow->currentTabsWidget);
+void ServicesWidget::instagram_replace_widget() {
+    mainWindow->centralWidget->layout()->removeWidget(mainWindow->currentTabsWidget);
+    mainWindow->currentTabsWidget = new InstagramTabsWidget(mainWindow);
+    mainWindow->centralWidget->layout()->addWidget(mainWindow->currentTabsWidget);
 }
 
-void ServicesLayout::telegram_replace_widget() {
-    mainWindow->mainLayout->removeWidget(mainWindow->currentTabsWidget);
-    mainWindow->currentTabsWidget = new TelegramTabsWidget;
-    mainWindow->mainLayout->addWidget(mainWindow->currentTabsWidget);
+void ServicesWidget::telegram_replace_widget() {
+    mainWindow->centralWidget->layout()->removeWidget(mainWindow->currentTabsWidget);
+    mainWindow->currentTabsWidget = new TelegramTabsWidget(mainWindow);
+    mainWindow->centralWidget->layout()->addWidget(mainWindow->currentTabsWidget);
 }
 
 int main(int argc, char *argv[])
