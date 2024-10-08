@@ -24,9 +24,14 @@ InstagramTabsWidget::InstagramTabsWidget(QMainWindow* m) : mainWindow(m), TabWid
     auto *likesButton = new QPushButton("Likes");
     likesButton->setMinimumHeight(50);
     likesButton->setMinimumWidth(150);
+    auto *addUsersButton = new QPushButton("Add users");
+    addUsersButton->setMinimumHeight(50);
+    addUsersButton->setMinimumWidth(150);
+    connect(addUsersButton, &QPushButton::clicked, new InstagramAddUsersWindow(this), &InstagramAddUsersWindow::show);
     auto *buttonsLayout = new QGridLayout;
     buttonsLayout->addWidget(subscribeButton);
     buttonsLayout->addWidget(likesButton);
+    buttonsLayout->addWidget(addUsersButton);
     auto mainLayout = new QVBoxLayout;
     mainLayout->addWidget(instagramLabel);
     mainLayout->addWidget(instagramTable);
@@ -44,6 +49,8 @@ InstagramSubscribersWindow::InstagramSubscribersWindow(InstagramTabsWidget *t) :
     auto *textArea = new QTextEdit;
     auto *countLabel = new QLabel("Subscribers count");
     auto *countSpinBox = new QSpinBox;
+    countSpinBox->setMinimum(1);
+    countSpinBox->setDisplayIntegerBase(10);
     auto *startButton = new QPushButton("Add tasks");
     auto *cancelButton = new QPushButton("Cancel");
     connect(cancelButton, &QPushButton::clicked, this, &InstagramSubscribersWindow::close);
@@ -67,6 +74,35 @@ void InstagramSubscribersWindow::closeEvent(QCloseEvent *cls) {
 }
 
 void InstagramSubscribersWindow::showEvent(QShowEvent *cls) {
+    tabsWidget->mainWindow->setEnabled(false);
+    QDialog::showEvent(cls);
+}
+
+
+InstagramAddUsersWindow::InstagramAddUsersWindow(InstagramTabsWidget *t) : tabsWidget(t), QDialog() {
+    auto *usernamesLabel = new QLabel("List of the usernames, needed to be created");
+    auto *textArea = new QTextEdit;
+    auto *startButton = new QPushButton("Add tasks");
+    auto *cancelButton = new QPushButton("Cancel");
+    connect(cancelButton, &QPushButton::clicked, this, &InstagramAddUsersWindow::close);
+    auto *mainLayout = new QHBoxLayout;
+    auto *leftLayout = new QVBoxLayout;
+    auto *rightLayout = new QVBoxLayout;
+    leftLayout->addWidget(usernamesLabel);
+    leftLayout->addWidget(textArea);
+    rightLayout->addWidget(startButton);
+    rightLayout->addWidget(cancelButton);
+    mainLayout->addLayout(leftLayout);
+    mainLayout->addLayout(rightLayout);
+    setLayout(mainLayout);
+}
+
+void InstagramAddUsersWindow::closeEvent(QCloseEvent *cls) {
+    tabsWidget->mainWindow->setEnabled(true);
+    QDialog::closeEvent(cls);
+}
+
+void InstagramAddUsersWindow::showEvent(QShowEvent *cls) {
     tabsWidget->mainWindow->setEnabled(false);
     QDialog::showEvent(cls);
 }

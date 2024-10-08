@@ -32,3 +32,11 @@ public:
     void closeEvent(QCloseEvent *cls) override;
     void showEvent(QShowEvent *cls) override;
 };
+
+class InstagramAddUsersWindow : public QDialog {
+    InstagramTabsWidget *tabsWidget{nullptr};
+public:
+    explicit InstagramAddUsersWindow(InstagramTabsWidget *t);
+    void closeEvent(QCloseEvent *cls) override;
+    void showEvent(QShowEvent *cls) override;
+};
