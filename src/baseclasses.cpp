@@ -1,7 +1,7 @@
 //
 // Created by debian on 10/4/24.
 //
-#include "base.h"
+#include "baseclasses.h"
 #include <QLabel>
 #include <QPushButton>
 #include <QGridLayout>
@@ -41,13 +41,6 @@ ProxiesTable::ProxiesTable(int r, int c) : QTableWidget(r, c) {
 TasksTable::TasksTable(int r, int c) : QTableWidget(r, c) {
     setHorizontalHeaderLabels({"Task", "Status", "Started at"});
     horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-}
-
-StartCancelLayout::StartCancelLayout() : QVBoxLayout() {
-    auto *cancelButton = new QPushButton("Cancel");
-    auto *startButton = new QPushButton("Start");
-    addWidget(cancelButton);
-    addWidget(startButton);
 }
 
 TabsWidgetAll::TabsWidgetAll() : TabWidgetBase() {

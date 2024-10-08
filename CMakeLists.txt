@@ -16,8 +16,8 @@ find_package(Qt6 COMPONENTS
 add_executable(AccountManager src/main.cpp
         src/instagram.h
         src/instagram.cpp
-        src/base.cpp
-        src/base.h
+        src/baseclasses.cpp
+        src/baseclasses.h
         src/telegram.cpp
         src/telegram.h)
 target_link_libraries(AccountManager

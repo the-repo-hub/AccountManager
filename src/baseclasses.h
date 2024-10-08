@@ -2,8 +2,8 @@
 // Created by debian on 10/4/24.
 //
 
-#ifndef ACCOUNTMANAGER_BASE_H
-#define ACCOUNTMANAGER_BASE_H
+#ifndef ACCOUNTMANAGER_BASECLASSES_H
+#define ACCOUNTMANAGER_BASECLASSES_H
 #include <QTabWidget>
 #include <QTableWidget>
 #include <QVBoxLayout>
@@ -26,13 +26,8 @@ protected:
     TabWidgetBase();
 };
 
-class StartCancelLayout : public QVBoxLayout {
-public:
-    StartCancelLayout();
-};
-
 class TabsWidgetAll : public TabWidgetBase {
 public:
     TabsWidgetAll();
 };
-#endif //ACCOUNTMANAGER_BASE_H
+#endif //ACCOUNTMANAGER_BASECLASSES_H

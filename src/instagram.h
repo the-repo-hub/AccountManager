@@ -10,7 +10,7 @@
 #include <QWindow>
 #include <QDialog>
 #include <QMainWindow>
-#include "base.h"
+#include "baseclasses.h"
 
 
 class InstagramUserTable : public QTableWidget{

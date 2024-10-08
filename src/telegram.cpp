@@ -4,21 +4,7 @@
 #include <QWidget>
 #include "telegram.h"
 
-TelegramTabsWidget::TelegramTabsWidget(QWidget *m) : mainWindow(m), TabWidgetBase() {
-    auto *telegramUsersLayout = new TelegramUsersTabLayout;
-    auto *telegramWidget = new QWidget;
-    telegramWidget->setLayout(telegramUsersLayout);
-    addTab(telegramWidget, "Users");
-    addTab(proxiesTab, "Proxies");
-    addTab(tasksTab, "Tasks");
-}
-
-TelegramUsersTable::TelegramUsersTable(int r, int c) : QTableWidget(r, c) {
-    setHorizontalHeaderLabels({"Full name", "Username", "Subscribers", "Segment", "Last access"});
-    horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-}
-
-TelegramUsersTabLayout::TelegramUsersTabLayout() : QVBoxLayout() {
+TelegramTabsWidget::TelegramTabsWidget(QMainWindow *m) : mainWindow(m), TabWidgetBase() {
     auto *telegramLabel = new QLabel("Users table");
     auto *telegramTable = new TelegramUsersTable(0,5);
     auto *operationsLabel = new QLabel("Operations sector");
@@ -29,8 +15,19 @@ TelegramUsersTabLayout::TelegramUsersTabLayout() : QVBoxLayout() {
     buttonsLayout->addWidget(subscribeButton);
     buttonsLayout->addWidget(likesButton);
 
-    addWidget(telegramLabel);
-    addWidget(telegramTable);
-    addWidget(operationsLabel);
-    addLayout(buttonsLayout);
+    auto *mainLayout = new QVBoxLayout;
+    mainLayout->addWidget(telegramLabel);
+    mainLayout->addWidget(telegramTable);
+    mainLayout->addWidget(operationsLabel);
+    mainLayout->addLayout(buttonsLayout);
+    auto *telegramWidget = new QWidget;
+    telegramWidget->setLayout(mainLayout);
+    addTab(telegramWidget, "Users");
+    addTab(proxiesTab, "Proxies");
+    addTab(tasksTab, "Tasks");
+}
+
+TelegramUsersTable::TelegramUsersTable(int r, int c) : QTableWidget(r, c) {
+    setHorizontalHeaderLabels({"Full name", "Username", "Subscribers", "Segment", "Last access"});
+    horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
 }
