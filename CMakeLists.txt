@@ -19,7 +19,10 @@ add_executable(AccountManager src/main.cpp
         src/baseclasses.cpp
         src/baseclasses.h
         src/telegram.cpp
-        src/telegram.h)
+        src/telegram.h
+        src/task.cpp
+        src/task.h
+)
 target_link_libraries(AccountManager
         Qt::Core
         Qt::Gui
