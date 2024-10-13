@@ -8,7 +8,7 @@
 #include <QString>
 
 Task::Task(
-        task_type type, QString username, QString secondaryUsername, task_status status
+        task_type type, QString username, QString secondaryUsername, task_status status, task_section section
         ) : username(std::move(username)), secondaryUsername(std::move(secondaryUsername)) {
     switch (type) {
         case task_type::create:
@@ -36,6 +36,17 @@ Task::Task(
             break;
         default:
             this->status="Unknown";
+            break;
+    }
+    switch (section) {
+        case task_section::telegram:
+            this->section="Telegram";
+            break;
+        case task_section::instagram:
+            this->section = "Instagram";
+            break;
+        default:
+            this->section="Unknown";
             break;
     }
 }

@@ -11,7 +11,7 @@
 
 class TasksTable : public QTableWidget {
 public:
-    explicit TasksTable(int r=0, int c=4);
+    explicit TasksTable(int r=0, int c=5);
 };
 
 class ProxiesTable : public QTableWidget {

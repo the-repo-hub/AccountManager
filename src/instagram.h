@@ -14,6 +14,18 @@
 #include "baseclasses.h"
 #include "task.h"
 
+
+class InstagramUser {
+    QString full_name;
+    QString username;
+    int posts;
+    int subscribers;
+    QString segment;
+    QString last_access;
+public:
+    InstagramUser(QString full_name, QString username, int posts, int subscribers, QString segment, QString last_access);
+};
+
 class InstagramUserTable : public QTableWidget{
     
 public:
@@ -38,7 +50,9 @@ class InstagramAddUsersWindow : public QDialog {
     QTextEdit *textArea{nullptr};
     InstagramTabsWidget *tabsWidget{nullptr};
     TasksTable *tasksTable{nullptr};
-    QPushButton *runTasksButton{nullptr};
+    QPushButton *addTasksButton{nullptr};
+    Task **tasksBuffer{nullptr};
+    int taskBufferLength{0};
 public:
     explicit InstagramAddUsersWindow(InstagramTabsWidget *t);
     void closeEvent(QCloseEvent *cls) override;

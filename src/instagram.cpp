@@ -8,9 +8,15 @@
 #include <QCloseEvent>
 #include <QString>
 #include <QStringList>
-#include <QDebug>
 #include <QTableWidgetItem>
+#include <utility>
 #include "instagram.h"
+
+InstagramUser::InstagramUser(
+        QString full_name, QString username, int posts, int subscribers, QString segment, QString last_access
+) : full_name(std::move(full_name)), username(std::move(username)), posts(posts), subscribers(subscribers), segment(std::move(segment)), last_access(std::move(last_access)) {
+
+}
 
 InstagramUserTable::InstagramUserTable(int r, int c) : QTableWidget(r, c) {
     setHorizontalHeaderLabels({"Full name", "Username", "Posts", "Subscribers", "Segment", "Last access"});
@@ -85,8 +91,10 @@ InstagramAddUsersWindow::InstagramAddUsersWindow(InstagramTabsWidget *t) : tabsW
     auto *setTasksButton = new QPushButton("Set");
     connect(setTasksButton, &QPushButton::clicked, this, &InstagramAddUsersWindow::set_button_action);
     tasksTable = new TasksTable;
-    runTasksButton = new QPushButton("Add tasks");
-    runTasksButton->setEnabled(false);
+    addTasksButton = new QPushButton("Add tasks");
+    addTasksButton->setEnabled(false);
+    //fixme
+//    connect(addTasksButton, &QPushButton::clicked, this, &tabsWidget->mainWindow->currentTabsWidget);
     auto *cancelButton = new QPushButton("Cancel");
     connect(cancelButton, &QPushButton::clicked, this, &InstagramAddUsersWindow::close);
     auto *mainLayout = new QVBoxLayout;
@@ -96,13 +104,14 @@ InstagramAddUsersWindow::InstagramAddUsersWindow(InstagramTabsWidget *t) : tabsW
     upperLayout->addWidget(setTasksButton);
     mainLayout->addLayout(upperLayout);
     mainLayout->addWidget(tasksTable);
-    mainLayout->addWidget(runTasksButton);
+    mainLayout->addWidget(addTasksButton);
     mainLayout->addWidget(cancelButton);
     setLayout(mainLayout);
 }
 
 void InstagramAddUsersWindow::closeEvent(QCloseEvent *cls) {
     tabsWidget->mainWindow->setEnabled(true);
+//    delete[] tasksBuffer;
     QDialog::closeEvent(cls);
 }
 
@@ -117,19 +126,23 @@ void InstagramAddUsersWindow::set_button_action() {
     QString text = textArea->toPlainText();
     if (text.isEmpty()) {
         tasksTable->setRowCount(0);
-        runTasksButton->setEnabled(false);
+        addTasksButton->setEnabled(false);
         return;
     }
     QStringList words = text.split("\n");
-    tasksTable->setRowCount(words.length());
-    for (int i=0; i<words.length(); i++) {
+    taskBufferLength = words.length();
+    tasksTable->setRowCount(taskBufferLength);
+    tasksBuffer = new Task * [taskBufferLength];
+    for (int i=0; i<taskBufferLength; i++) {
         qDebug() << words[i];
-        Task task(task_type::create, words[i], "", task_status::queued);
-        tasksTable->setItem(i,0, new QTableWidgetItem(task.type));
-        tasksTable->setItem(i, 1, new QTableWidgetItem(task.username));
+        Task *task = new Task(task_type::create, words[i], "", task_status::queued, task_section::instagram);
+        tasksTable->setItem(i,0, new QTableWidgetItem(task->type));
+        tasksTable->setItem(i, 1, new QTableWidgetItem(task->username));
         tasksTable->setItem(i, 2, new QTableWidgetItem("None"));
-        tasksTable->setItem(i, 3, new QTableWidgetItem(task.status));
+        tasksTable->setItem(i, 3, new QTableWidgetItem(task->status));
+        tasksTable->setItem(i,4,new QTableWidgetItem(task->section));
+        tasksBuffer[i] = task;
     }
-    runTasksButton->setEnabled(true);
+    addTasksButton->setEnabled(true);
 }
 

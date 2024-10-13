@@ -12,7 +12,7 @@ find_package(Qt6 COMPONENTS
         Gui
         Widgets
         REQUIRED)
-
+find_package(SQLite3 REQUIRED)
 add_executable(AccountManager src/main.cpp
         src/instagram.h
         src/instagram.cpp
@@ -22,10 +22,13 @@ add_executable(AccountManager src/main.cpp
         src/telegram.h
         src/task.cpp
         src/task.h
+        src/database.cpp
+        src/database.h
 )
 target_link_libraries(AccountManager
         Qt::Core
         Qt::Gui
         Qt::Widgets
+        SQLite::SQLite3
 )
 

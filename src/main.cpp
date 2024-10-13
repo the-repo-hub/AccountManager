@@ -6,13 +6,16 @@
 #include <QMainWindow>
 #include "instagram.h"
 #include "telegram.h"
+#include "database.h"
 
 class MainWindow : public QMainWindow {
 public:
     QWidget *servicesWidget{nullptr};
     TabWidgetBase *currentTabsWidget{nullptr};
     QWidget *centralWidget{nullptr};
-    MainWindow();
+    DataBase* base;
+    explicit MainWindow(DataBase* base);
+    void closeEvent(QCloseEvent *event) override;
 };
 
 class ServicesWidget : public QWidget {
@@ -24,8 +27,7 @@ public slots:
     void telegram_replace_widget();
 };
 
-MainWindow::MainWindow() : QMainWindow() {
-    setGeometry(100,100,800,400);
+MainWindow::MainWindow(DataBase* base) : base(base), QMainWindow() {
     auto mainLayout = new QHBoxLayout;
     currentTabsWidget = new InstagramTabsWidget(this);
     servicesWidget = new ServicesWidget(this);
@@ -34,6 +36,11 @@ MainWindow::MainWindow() : QMainWindow() {
     centralWidget = new QWidget;
     centralWidget->setLayout(mainLayout);
     setCentralWidget(centralWidget);
+}
+
+void MainWindow::closeEvent(QCloseEvent *event) {
+    base->close();
+    QMainWindow::closeEvent(event);
 }
 
 ServicesWidget::ServicesWidget(MainWindow* m) : mainWindow(m), QWidget() {
@@ -75,7 +82,8 @@ void ServicesWidget::telegram_replace_widget() {
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
-    MainWindow window;
+    auto *base = new DataBase;
+    MainWindow window(base);
     window.show();
     return QApplication::exec();
 }

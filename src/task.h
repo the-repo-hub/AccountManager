@@ -9,6 +9,7 @@
 
 enum task_type {subscribe, like, create};
 enum task_status {running, done, queued};
+enum task_section {telegram, instagram, unknown};
 
 class Task {
 public:
@@ -16,7 +17,8 @@ public:
     QString secondaryUsername;
     QString status;
     QString type;
-    Task(task_type type, QString username, QString secondaryUsername, task_status status);
+    QString section;
+    Task(task_type type, QString username, QString secondaryUsername, task_status status, task_section section);
 };
 
 

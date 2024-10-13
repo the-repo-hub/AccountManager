@@ -40,7 +40,7 @@ ProxiesTable::ProxiesTable(int r, int c) : QTableWidget(r, c) {
 
 TasksTable::TasksTable(int r, int c) : QTableWidget(r, c) {
     setMinimumWidth(600);
-    setHorizontalHeaderLabels({"Task", "Username", "Secondary username", "Status"});
+    setHorizontalHeaderLabels({"Task", "Username", "Secondary username", "Status", "Section"});
     horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
 }
 
