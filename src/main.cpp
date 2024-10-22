@@ -4,30 +4,12 @@
 #include <QObject>
 #include <QWidget>
 #include <QMainWindow>
-#include "instagram.h"
+#include <QHBoxLayout>
+#include "main.h"
 #include "telegram.h"
-#include "database.h"
+#include "instagram.h"
 
-class MainWindow : public QMainWindow {
-public:
-    QWidget *servicesWidget{nullptr};
-    TabWidgetBase *currentTabsWidget{nullptr};
-    QWidget *centralWidget{nullptr};
-    DataBase* base;
-    explicit MainWindow(DataBase* base);
-    void closeEvent(QCloseEvent *event) override;
-};
-
-class ServicesWidget : public QWidget {
-    MainWindow* mainWindow{nullptr};
-public:
-    explicit ServicesWidget(MainWindow* m);
-public slots:
-    void instagram_replace_widget();
-    void telegram_replace_widget();
-};
-
-MainWindow::MainWindow(DataBase* base) : base(base), QMainWindow() {
+MainWindow::MainWindow() : QMainWindow() {
     auto mainLayout = new QHBoxLayout;
     currentTabsWidget = new InstagramTabsWidget(this);
     servicesWidget = new ServicesWidget(this);
@@ -82,8 +64,7 @@ void ServicesWidget::telegram_replace_widget() {
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
-    auto *base = new DataBase;
-    MainWindow window(base);
+    MainWindow window;
     window.show();
     return QApplication::exec();
 }

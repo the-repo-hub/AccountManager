@@ -1,11 +1,8 @@
-//
-// Created by debian on 10/4/24.
-//
-#include "baseclasses.h"
 #include <QLabel>
 #include <QPushButton>
 #include <QGridLayout>
 #include <QHeaderView>
+#include "baseclasses.h"
 
 TabWidgetBase::TabWidgetBase() : QTabWidget() {
 

@@ -1,29 +1,24 @@
-//
-// Created by debian on 10/4/24.
-//
-
 #ifndef ACCOUNTMANAGER_INSTAGRAM_H
 #define ACCOUNTMANAGER_INSTAGRAM_H
 
-#endif //ACCOUNTMANAGER_INSTAGRAM_H
+//ACCOUNTMANAGER_INSTAGRAM_H
+
 #include <QTableWidget>
 #include <QWindow>
 #include <QDialog>
-#include <QMainWindow>
 #include <QTextEdit>
-#include "baseclasses.h"
 #include "task.h"
-
+#include "main.h"
 
 class InstagramUser {
-    QString full_name;
-    QString username;
+public:
+    std::string full_name;
+    std::string username;
     int posts;
     int subscribers;
-    QString segment;
-    QString last_access;
-public:
-    InstagramUser(QString full_name, QString username, int posts, int subscribers, QString segment, QString last_access);
+    std::string segment;
+    std::string last_access;
+    InstagramUser(std::string full_name, std::string username, int posts, int subscribers, std::string segment, std::string last_access);
 };
 
 class InstagramUserTable : public QTableWidget{
@@ -34,8 +29,8 @@ public:
 
 class InstagramTabsWidget : public TabWidgetBase {
 public:
-    QMainWindow* mainWindow{nullptr};
-    explicit InstagramTabsWidget(QMainWindow* m);
+    MainWindow* mainWindow{nullptr};
+    explicit InstagramTabsWidget(MainWindow* m);
 };
 
 class InstagramSubscribersWindow : public QDialog{
@@ -52,10 +47,13 @@ class InstagramAddUsersWindow : public QDialog {
     TasksTable *tasksTable{nullptr};
     QPushButton *addTasksButton{nullptr};
     Task **tasksBuffer{nullptr};
-    int taskBufferLength{0};
+    size_t taskBufferLength{0};
 public:
     explicit InstagramAddUsersWindow(InstagramTabsWidget *t);
     void closeEvent(QCloseEvent *cls) override;
     void showEvent(QShowEvent *cls) override;
     void set_button_action();
+    void add_tasks_button_action();
 };
+
+#endif

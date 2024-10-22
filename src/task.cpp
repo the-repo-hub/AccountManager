@@ -1,14 +1,8 @@
-//
-// Created by debian on 10/10/24.
-//
-
+#include <utility>
 #include "task.h"
 
-#include <utility>
-#include <QString>
-
 Task::Task(
-        task_type type, QString username, QString secondaryUsername, task_status status, task_section section
+        task_type type, std::string username, std::string secondaryUsername, task_status status, task_section section
         ) : username(std::move(username)), secondaryUsername(std::move(secondaryUsername)) {
     switch (type) {
         case task_type::create:

@@ -1,11 +1,6 @@
-//
-// Created by debian on 10/10/24.
-//
-#include <iostream>
 #ifndef ACCOUNTMANAGER_TASK_H
 #define ACCOUNTMANAGER_TASK_H
-#include <QString>
-#include <QTableWidgetItem>
+#include <iostream>
 
 enum task_type {subscribe, like, create};
 enum task_status {running, done, queued};
@@ -13,13 +8,11 @@ enum task_section {telegram, instagram, unknown};
 
 class Task {
 public:
-    QString username;
-    QString secondaryUsername;
-    QString status;
-    QString type;
-    QString section;
-    Task(task_type type, QString username, QString secondaryUsername, task_status status, task_section section);
+    std::string username;
+    std::string secondaryUsername;
+    std::string status;
+    std::string type;
+    std::string section;
+    Task(task_type type, std::string username, std::string secondaryUsername, task_status status, task_section section);
 };
-
-
 #endif //ACCOUNTMANAGER_TASK_H

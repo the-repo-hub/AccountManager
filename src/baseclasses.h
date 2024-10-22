@@ -1,13 +1,8 @@
-//
-// Created by debian on 10/4/24.
-//
-
 #ifndef ACCOUNTMANAGER_BASECLASSES_H
 #define ACCOUNTMANAGER_BASECLASSES_H
 #include <QTabWidget>
 #include <QTableWidget>
-#include <QVBoxLayout>
-#include <QMainWindow>
+#include <QWidget>
 
 class TasksTable : public QTableWidget {
 public:

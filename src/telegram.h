@@ -5,11 +5,12 @@
 #ifndef ACCOUNTMANAGER_TELEGRAM_H
 #define ACCOUNTMANAGER_TELEGRAM_H
 #include "baseclasses.h"
+#include "main.h"
 
 class TelegramTabsWidget : public TabWidgetBase {
-    QMainWindow *mainWindow{nullptr};
+    MainWindow *mainWindow{nullptr};
 public:
-    explicit TelegramTabsWidget(QMainWindow *m);
+    explicit TelegramTabsWidget(MainWindow *m);
 };
 
 class TelegramUsersTable : public QTableWidget{

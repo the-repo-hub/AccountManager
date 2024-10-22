@@ -2,9 +2,11 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QWidget>
+#include <QGridLayout>
 #include "telegram.h"
+#include "main.h"
 
-TelegramTabsWidget::TelegramTabsWidget(QMainWindow *m) : mainWindow(m), TabWidgetBase() {
+TelegramTabsWidget::TelegramTabsWidget(MainWindow *m) : mainWindow(m), TabWidgetBase() {
     auto *telegramLabel = new QLabel("Users table");
     auto *telegramTable = new TelegramUsersTable(0,5);
     auto *operationsLabel = new QLabel("Operations sector");

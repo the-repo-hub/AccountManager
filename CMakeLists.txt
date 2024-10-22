@@ -13,7 +13,9 @@ find_package(Qt6 COMPONENTS
         Widgets
         REQUIRED)
 find_package(SQLite3 REQUIRED)
-add_executable(AccountManager src/main.cpp
+add_executable(AccountManager
+        src/main.h
+        src/main.cpp
         src/instagram.h
         src/instagram.cpp
         src/baseclasses.cpp
