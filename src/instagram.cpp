@@ -145,8 +145,8 @@ void InstagramAddUsersWindow::set_button_action() {
 }
 
 void InstagramAddUsersWindow::add_tasks_button_action() {
+    close();
     tabsWidget->mainWindow->base->add_tasks(tasksBuffer, taskBufferLength);
     delete[] tasksBuffer;
     taskBufferLength=0;
-    close();
 }

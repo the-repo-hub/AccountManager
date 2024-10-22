@@ -39,7 +39,7 @@ void DataBase::close() {
 void DataBase::add_tasks(Task **tasks, int length) {
     sqlite3_stmt *stmt;
     std::string sql = "INSERT INTO Task VALUES (?, ?, ?, ?, ?, ?);";
-    char *errMsg;
+    char *errMsg = nullptr;
     sqlite3_exec(db, "BEGIN TRANSACTION;", nullptr, nullptr, &errMsg);
     sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr);
     qDebug() << errMsg;

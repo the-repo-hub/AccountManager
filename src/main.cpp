@@ -11,6 +11,7 @@
 
 MainWindow::MainWindow() : QMainWindow() {
     auto mainLayout = new QHBoxLayout;
+    base = new DataBase;
     currentTabsWidget = new InstagramTabsWidget(this);
     servicesWidget = new ServicesWidget(this);
     mainLayout->addWidget(servicesWidget);
